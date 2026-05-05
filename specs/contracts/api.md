@@ -17,7 +17,6 @@ and `403 Forbidden` if the resource does not belong to the authenticated user.
 Register a new user account.
 
 **Request body**
-
 ```json
 {
   "username": "dungeon_master_42",
@@ -27,11 +26,11 @@ Register a new user account.
 
 **Responses**
 
-| Status | Body                                                     | Description        |
-| ------ | -------------------------------------------------------- | ------------------ |
-| 201    | `{ "id": "...", "username": "..." }`                     | Account created    |
-| 400    | `{ "errors": { "username": "...", "password": "..." } }` | Validation failed  |
-| 409    | `{ "error": "Username already exists" }`                 | Duplicate username |
+| Status | Body | Description |
+|--------|------|-------------|
+| 201 | `{ "id": "...", "username": "..." }` | Account created |
+| 400 | `{ "errors": { "username": "...", "password": "..." } }` | Validation failed |
+| 409 | `{ "error": "Username already exists" }` | Duplicate username |
 
 ---
 
@@ -42,10 +41,10 @@ Handled by NextAuth.js. Credentials sign-in and sign-out.
 **Sign in**: POST `/api/auth/callback/credentials` with `{ username, password }`  
 **Sign out**: POST `/api/auth/signout`
 
-| Status | Description                          |
-| ------ | ------------------------------------ |
-| 200    | Session cookie set (sign-in success) |
-| 401    | `{ "error": "Invalid credentials" }` |
+| Status | Description |
+|--------|-------------|
+| 200 | Session cookie set (sign-in success) |
+| 401 | `{ "error": "Invalid credentials" }` |
 
 ---
 
@@ -56,7 +55,6 @@ Handled by NextAuth.js. Credentials sign-in and sign-out.
 List all worlds for the authenticated user with event counts.
 
 **Response 200**
-
 ```json
 [
   {
@@ -84,7 +82,7 @@ World object with nested regions (each with `eventCount`).
 
 ### PUT /api/worlds/:worldId
 
-**Request body** _(partial)_: `{ "name"?, "description"? }`
+**Request body** *(partial)*: `{ "name"?, "description"? }`
 
 **Responses**: 200 | 400 | 403 | 404
 
@@ -114,7 +112,7 @@ Region object with nested `events[]`.
 
 ### PUT /api/worlds/:worldId/regions/:regionId
 
-**Request body** _(partial)_: `{ "name"?, "description"? }`
+**Request body** *(partial)*: `{ "name"?, "description"? }`
 
 **Responses**: 200 | 400 | 403 | 404
 
@@ -134,13 +132,12 @@ Cross-region event list for a world.
 
 **Query params**
 
-| Param      | Values                              | Description          |
-| ---------- | ----------------------------------- | -------------------- |
-| `status`   | `active` \| `resolved` \| `ignored` | Filter by status     |
-| `regionId` | string                              | Filter to one region |
+| Param | Values | Description |
+|-------|--------|-------------|
+| `status` | `active` \| `resolved` \| `ignored` | Filter by status |
+| `regionId` | string | Filter to one region |
 
 **Response 200**
-
 ```json
 [
   {
@@ -170,7 +167,6 @@ Events in one region. Supports `?status=` filter.
 Event object with nested `outcomes[]`.
 
 **Response 200**
-
 ```json
 {
   "id": "clx...",
@@ -180,11 +176,7 @@ Event object with nested `outcomes[]`.
   "createdAt": "2026-05-01T10:00:00Z",
   "statusUpdatedAt": "2026-05-03T14:00:00Z",
   "outcomes": [
-    {
-      "id": "clx...",
-      "description": "Players negotiate peace",
-      "occurred": false
-    }
+    { "id": "clx...", "description": "Players negotiate peace", "occurred": false }
   ]
 }
 ```
@@ -193,7 +185,7 @@ Event object with nested `outcomes[]`.
 
 When `status` changes, server updates `statusUpdatedAt` to `now()`.
 
-**Request body** _(partial)_: `{ "title"?, "description"?, "status"? }`
+**Request body** *(partial)*: `{ "title"?, "description"?, "status"? }`
 
 **Responses**: 200 | 400 | 403 | 404
 
@@ -219,7 +211,7 @@ Outcomes array for an event.
 
 Toggle `occurred` or update description. Does NOT affect parent event status.
 
-**Request body** _(partial)_: `{ "occurred"?, "description"? }`
+**Request body** *(partial)*: `{ "occurred"?, "description"? }`
 
 **Responses**: 200 | 400 | 403 | 404
 
@@ -235,10 +227,10 @@ Toggle `occurred` or update description. Does NOT affect parent event status.
 
 Permanently deletes the user and all their data (cascade).
 
-**Request body**: `{ "confirm": "DELETE" }` _(required to prevent accidental deletion)_
+**Request body**: `{ "confirm": "DELETE" }` *(required to prevent accidental deletion)*
 
-| Status | Description                            |
-| ------ | -------------------------------------- |
-| 204    | Account permanently deleted            |
-| 400    | `{ "error": "Confirmation required" }` |
-| 401    | Not authenticated                      |
+| Status | Description |
+|--------|-------------|
+| 204 | Account permanently deleted |
+| 400 | `{ "error": "Confirmation required" }` |
+| 401 | Not authenticated |
