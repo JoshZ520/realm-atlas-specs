@@ -1,30 +1,46 @@
-﻿# spec-kit-template-copilot-ps-v0.0.90 Development Guidelines
+# realm-atlas-specs Development Guidelines
 
-Auto-generated from all feature plans. Last updated: 2026-04-30
+Auto-generated from all feature plans. Last updated: 2026-05-05
 
 ## Active Technologies
 
-- TypeScript with Node.js 18+ (LTS) (001-world-state-tracker)
+- TypeScript 5.x + Next.js 15 App Router (001-realm-atlas)
+- PostgreSQL + Prisma ORM (001-realm-atlas)
+- NextAuth.js v5 (Credentials Provider) (001-realm-atlas)
+- Tailwind CSS 4 + shadcn/ui (001-realm-atlas)
+- react-hook-form + zod (001-realm-atlas)
+- bcryptjs (cost factor ≥ 12) (001-realm-atlas)
 
 ## Project Structure
 
 ```text
-backend/
-frontend/
-tests/
+src/
+├── app/          (Next.js App Router: pages + API routes)
+├── components/   (shadcn/ui + feature components)
+├── lib/          (auth.ts, prisma.ts, validations/, utils.ts)
+└── types/
+prisma/            (schema.prisma + migrations)
+tests/             (unit/, integration/, e2e/)
 ```
 
 ## Commands
 
-npm test; npm run lint
+npm run dev # start dev server
+npm test # Jest unit + integration tests
+npx playwright test # e2e tests
+npm run lint # ESLint + TypeScript strict check
+npx prisma migrate dev # apply DB migrations
+npx prisma generate # regenerate Prisma client
 
 ## Code Style
 
-TypeScript with Node.js 18+ (LTS): Follow standard conventions
+TypeScript 5.x: strict mode enabled; zero ESLint warnings policy.
+Follow SOLID principles; max cyclomatic complexity 10; max function length 40 lines.
+Test naming: given*<state>\_when*<action>_then_<outcome>
 
 ## Recent Changes
 
-- 001-world-state-tracker: Added TypeScript with Node.js 18+ (LTS)
+- 001-realm-atlas: Added TypeScript 5.x + Next.js 15 + PostgreSQL + Prisma + NextAuth.js
 
 <!-- MANUAL ADDITIONS START -->
 <!-- MANUAL ADDITIONS END -->
